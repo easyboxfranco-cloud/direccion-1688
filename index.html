@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es-PY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi dirección de China para 1688</title>
+<meta name="claude:search" content="Herramienta de Easy Box Franco para armar la dirección del depósito en China lista para pegar en la app 1688. La persona escribe su nombre, su código EBF y elige envío aéreo o marítimo, y copia las cinco líneas con un botón. Página azul y blanca con vista previa del texto en chino y pasos cortos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:#003EF7;--red:#E1251B;--bg:light-dark(#fff,#0b1430);--ink:light-dark(#101828,#eef2ff);--soft:light-dark(#EEF3FF,#14214a);--line:light-dark(#c9d3ea,#2c3d72);--muted:light-dark(#475467,#aab6d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--blue);color:#fff;padding:22px 18px 70px}
+.wrap{max-width:560px;margin:0 auto}
+.top img{height:34px;display:block;margin-bottom:22px}
+.top h1{font-size:34px;font-weight:800}
+.top p{margin:10px 0 0;font-size:17px;opacity:.95}
+</style>
+<header class="top"><div class="wrap">
+<img src="logo_white.png" alt="Easy Box">
+<h1>Tu dirección de China para 1688</h1>
+<p>Completá tus datos, tocá <b>Copiar</b> y pegala en la app. Sin editar nada a mano.</p>
+</div></header>
+
+<style>
+.card{max-width:560px;margin:-48px auto 0;background:var(--bg);border-radius:20px;box-shadow:0 10px 30px rgba(0,30,120,.18);padding:20px 18px;position:relative;border:1px solid var(--line)}
+@media(min-width:600px){.card{padding:26px}}
+label{display:block;font-weight:700;margin:14px 0 6px}
+label small{font-weight:400;color:var(--muted)}
+input[type=text]{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-transform:uppercase}
+input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.code{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.code span{background:var(--soft);padding:13px 12px;font-weight:800;font-size:17px;color:var(--blue)}
+.code input{border:0;border-radius:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg input{position:absolute;opacity:0}
+.seg label{margin:0;border:2px solid var(--line);border-radius:12px;padding:12px;text-align:center;cursor:pointer;font-weight:700;min-height:44px}
+.seg label b{display:block;font-family:Outfit,sans-serif;font-size:18px}
+.seg label i{font-style:normal;font-size:13px;color:var(--muted);font-weight:600}
+.seg input:checked+label{border-color:var(--blue);background:var(--blue);color:#fff}
+.seg input:checked+label i{color:#dfe6ff}
+.seg input:focus-visible+label{outline:3px solid var(--red);outline-offset:2px}
+.err{color:var(--red);font-size:14px;font-weight:600;min-height:1.2em;margin:6px 0 0}
+</style>
+<main class="card">
+<form id="f" autocomplete="on" novalidate>
+<label for="nombre">Nombre y apellido</label>
+<input type="text" id="nombre" name="nombre" placeholder="Ej.: JUAN PEREZ" autocomplete="name" maxlength="40">
+<label for="codigo">Tu código Easy Box <small>(solo los números)</small></label>
+<div class="code"><span>EBF</span><input type="text" id="codigo" name="codigo" inputmode="numeric" placeholder="12345" maxlength="8" autocomplete="off"></div>
+<label>¿Cómo viaja tu carga?</label>
+<div class="seg">
+<input type="radio" name="envio" id="air" value="EBSAIR-330" checked><label for="air"><b>✈ Aéreo</b><i>EBSAIR-330</i></label>
+<input type="radio" name="envio" id="sea" value="EBSMAR-332"><label for="sea"><b>🚢 Marítimo</b><i>EBSMAR-332</i></label>
+</div>
+<p class="err" id="err" role="alert"></p>
+</form>
+
+<style>
+.prev{margin-top:6px}
+.prev h2{font-size:18px;margin-bottom:8px}
+pre{margin:0;background:var(--soft);border:2px dashed var(--line);border-radius:12px;padding:12px;font:14px/1.85 "Noto Sans SC","Microsoft YaHei",Inter,sans-serif;white-space:pre-wrap;word-break:break-all;color:var(--ink)}
+pre mark{background:#FFE14D;color:#101828;border-radius:4px;padding:0 2px}
+.copy{width:100%;margin-top:14px;font:800 20px Outfit,sans-serif;padding:16px;border:0;border-radius:14px;background:var(--red);color:#fff;cursor:pointer;min-height:56px}
+.copy:disabled{background:#98A2B3;cursor:not-allowed}
+.copy.ok{background:#067647}
+.hint{font-size:14px;color:var(--muted);margin:8px 0 0;text-align:center}
+textarea.fallback{width:100%;height:150px;margin-top:10px;font:14px/1.6 "Microsoft YaHei",sans-serif;border:2px solid var(--red);border-radius:12px;padding:10px;display:none;background:var(--bg);color:var(--ink)}
+</style>
+<section class="prev">
+<h2>Así va a quedar</h2>
+<pre id="out"></pre>
+<button class="copy" id="copy" type="button" disabled>📋 Copiar dirección</button>
+<p class="hint" id="hint">Completá nombre y código para habilitar el botón.</p>
+<textarea class="fallback" id="fb" readonly aria-label="Texto para copiar"></textarea>
+</section>
+</main>
+
+<style>
+.steps{max-width:560px;margin:26px auto 0;padding:0 18px}
+.steps h2{font-size:24px;margin-bottom:12px}
+.steps ol{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps li.warn::before{background:var(--red)}
+.big{font-family:Outfit,sans-serif;font-weight:800;color:var(--red);font-size:20px}
+</style>
+<section class="steps">
+<h2>Después, en la app 1688</h2>
+<ol>
+<li><span>Tocá <b>Mi</b> (abajo a la derecha) → <b>Direcciones</b>.</span></li>
+<li><span>Tocá <b>Nueva dirección de entrega</b>.</span></li>
+<li><span>Pegá en el cuadro gris de arriba y tocá <b>Rellenado automático</b>.</span></li>
+<li class="warn"><span>Revisá el <b>Código postal</b>: tiene que decir <span class="big">518114</span>. Si cambió, escribilo a mano.</span></li>
+<li><span>Revisá que <b>Nombre</b> tenga tu nombre y tu código, y tocá <b>Guardar</b>.</span></li>
+</ol>
+</section>
+
+<style>
+.foot{background:var(--blue);color:#fff;margin-top:30px;padding:24px 18px 30px;text-align:center}
+.foot a{color:#fff;font-weight:700}
+.foot p{margin:4px 0}
+</style>
+<footer class="foot"><div class="wrap">
+<p><b>¿Dudas? Mandanos una captura antes de guardar.</b></p>
+<p><a href="https://wa.me/595973895277">WhatsApp +595 973 895 277</a></p>
+<p>@easyboxfranco.py · Av. Guaraní esq. Monday, Presidente Franco</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const nombre=$('nombre'),codigo=$('codigo'),out=$('out'),btn=$('copy'),hint=$('hint'),err=$('err'),fb=$('fb');
+const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[-_.,;:]+/g,' ').replace(/[^A-Z0-9Ñ ]/g,'').replace(/\s+/g,' ').trim();
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function data(){
+  const n=clean(nombre.value);
+  const c=codigo.value.replace(/\D/g,'');
+  const m=document.querySelector('input[name=envio]:checked').value;
+  return {n,c,m,ok:n.length>=3&&c.length>=1};
+}
+function lines(d,mark){
+  const N=d.n||'NOMBRE APELLIDO',C='EBF'+(d.c||'_____');
+  const w=s=>mark?'<mark>'+esc(s)+'</mark>':s;
+  return ['收货人：'+w(N+' '+C),'手机号码：13689517006','所在地区：广东省深圳市龙岗区南湾街道','详细地址：龙山工业区5号11栋1层102 '+w(C+'+'+d.m),'邮政编码：518114'].join('\n');
+}
+function render(){
+  const d=data();
+  out.innerHTML=lines(d,true);
+  btn.disabled=!d.ok;
+  btn.classList.remove('ok');btn.textContent='📋 Copiar dirección';
+  hint.textContent=d.ok?'Lo amarillo son tus datos. Revisalos antes de copiar.':'Completá nombre y código para habilitar el botón.';
+  err.textContent='';
+  try{localStorage.setItem('eb1688',JSON.stringify({n:nombre.value,c:codigo.value,m:d.m}))}catch(e){}
+}
+async function copy(){
+  const d=data();
+  if(!d.ok){err.textContent='Falta tu nombre o tu código.';return}
+  const t=lines(d,false);
+  let done=false;
+  try{await navigator.clipboard.writeText(t);done=true}catch(e){}
+  if(!done){fb.style.display='block';fb.value=t;fb.focus();fb.select();try{done=document.execCommand('copy')}catch(e){}}
+  if(done){btn.classList.add('ok');btn.textContent='✔ ¡Copiado! Ahora pegalo en 1688';hint.textContent='Abrí 1688 y seguí los pasos de abajo.'}
+  else{hint.textContent='Tu celular no dejó copiar solo: mantené presionado el texto rojo de abajo → Seleccionar todo → Copiar.'}
+}
+codigo.addEventListener('input',()=>{const v=codigo.value.replace(/\D/g,'');if(v!==codigo.value)codigo.value=v});
+document.querySelectorAll('#f input').forEach(e=>e.addEventListener('input',render));
+document.querySelectorAll('input[name=envio]').forEach(e=>e.addEventListener('change',render));
+$('f').addEventListener('submit',e=>e.preventDefault());
+btn.addEventListener('click',copy);
+try{const s=JSON.parse(localStorage.getItem('eb1688')||'null');if(s){nombre.value=s.n||'';codigo.value=s.c||'';const r=document.querySelector('input[value="'+(s.m==='EBSMAR-332'?'EBSMAR-332':'EBSAIR-330')+'"]');if(r)r.checked=true}}catch(e){}
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
